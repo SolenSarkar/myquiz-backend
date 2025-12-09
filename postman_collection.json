@@ -1,0 +1,74 @@
+{
+"info": {
+"name": "Quiz App Backend - Minimal",
+"_postman_id": "quiz-backend-collection",
+"description": "Minimal Postman collection for the Quiz backend. Replace {{baseUrl}} with http://localhost:5000",
+"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+},
+"item": [
+{
+"name": "Get health",
+"request": { "method": "GET", "header": [], "url": "{{baseUrl}}/health" }
+},
+{
+"name": "List quizzes (paginated)",
+"request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/quizzes?page=1&limit=10" }
+},
+{
+"name": "Create quiz (auth)",
+"request": {
+"method": "POST",
+"header": [ { "key": "Authorization", "value": "Bearer {{idToken}}" }, { "key": "Content-Type", "value": "application/json" } ],
+"body": { "mode": "raw", "raw": "{\n \"title\": \"JS Basics\",\n \"description\": \"Short quiz\",\n \"timeLimitSec\": 300\n}" },
+"url": "{{baseUrl}}/api/quizzes"
+}
+},
+{
+"name": "Add question (auth)",
+"request": {
+"method": "POST",
+"header": [ { "key": "Authorization", "value": "Bearer {{idToken}}" }, { "key": "Content-Type", "value": "application/json" } ],
+"body": { "mode": "raw", "raw": "{\n \"text\": \"What is closure?\",\n \"options\": [\"A\", \"B\", \"C\", \"D\"],\n \"correctIndex\": 2,\n \"points\": 1\n}" },
+"url": "{{baseUrl}}/api/quizzes/{{quizId}}/questions"
+}
+},
+{
+"name": "Update quiz (auth)",
+"request": {
+"method": "PUT",
+"header": [ { "key": "Authorization", "value": "Bearer {{idToken}}" }, { "key": "Content-Type", "value": "application/json" }, { "key": "X-ADMIN-PASSWORD", "value": "{{adminPassword}}" } ],
+"body": { "mode": "raw", "raw": "{ \"title\": \"Updated Title\" }" },
+"url": "{{baseUrl}}/api/quizzes/{{quizId}}"
+}
+},
+{
+"name": "Delete quiz (auth)",
+"request": {
+"method": "DELETE",
+"header": [ { "key": "Authorization", "value": "Bearer {{idToken}}" }, { "key": "X-ADMIN-PASSWORD", "value": "{{adminPassword}}" } ],
+"url": "{{baseUrl}}/api/quizzes/{{quizId}}"
+}
+},
+{
+"name": "Submit answers (auth)",
+"request": {
+"method": "POST",
+"header": [ { "key": "Authorization", "value": "Bearer {{idToken}}" }, { "key": "Content-Type", "value": "application/json" } ],
+"body": { "mode": "raw", "raw": "{\n \"answers\": [\n { \"questionId\": \"{{q1}}\", \"selectedIndex\": 1 },\n { \"questionId\": \"{{q2}}\", \"selectedIndex\": 0 }\n ]\n}" },
+"url": "{{baseUrl}}/api/scores/{{quizId}}/submit"
+}
+},
+{
+"name": "Leaderboard",
+"request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/scores/{{quizId}}/leaderboard?limit=10" }
+}
+],
+"variable": [
+{ "key": "baseUrl", "value": "http://localhost:5000" },
+{ "key": "idToken", "value": "" },
+{ "key": "quizId", "value": "" },
+{ "key": "q1", "value": "" },
+{ "key": "q2", "value": "" },
+{ "key": "adminPassword", "value": "" }
+]
+}

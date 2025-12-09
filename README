@@ -1,0 +1,12 @@
+1. Create folder `server` and paste the files above.
+2. Copy `.env.example` -> `.env` and fill values.
+3. Put Firebase service account JSON at path from .env (FIREBASE_SERVICE_ACCOUNT_PATH) or set FIREBASE_SERVICE_ACCOUNT_JSON.
+4. Install dependencies:
+cd server
+npm install
+5. Start dev server:
+npm run dev
+6. Use Postman: import postman_collection.json and set variables (baseUrl, idToken, quizId, adminPassword).
+
+
+Frontend: sign-in with Firebase, get idToken (auth.currentUser.getIdToken()), add Authorization header: Bearer <idToken>.
